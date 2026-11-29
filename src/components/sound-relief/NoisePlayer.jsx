@@ -110,6 +110,9 @@ function NoisePlayer() {
   const [message, setMessage] = useState('')
 
   const sessionRef = useRef(null)
+  const primaryPlaybackButton = useRef(null)
+  const endSessionButton = useRef(null)
+  const restorePlaybackFocus = useRef(false)
 
   const isActive = status !== 'idle'
   const isMuted = volume === 0
@@ -167,6 +170,20 @@ function NoisePlayer() {
     paused: 'Paused',
   }
 
+  // Keep focus on the equivalent playback control when an action replaces it.
+  useEffect(() => {
+    if (busy || !restorePlaybackFocus.current) return
+    restorePlaybackFocus.current = false
+    if (document.activeElement === document.body) {
+      primaryPlaybackButton.current?.focus({ preventScroll: true })
+    }
+  }, [busy, status])
+
+  function runPlaybackAction(event, action) {
+    restorePlaybackFocus.current = document.activeElement === event.currentTarget
+    action()
+  }
+
   // Clean up audio when navigating away.
   useEffect(() => {
     return () => {
@@ -206,6 +223,11 @@ function NoisePlayer() {
 
   // Stop playback and return to the idle state.
   function finishSession(feedback = '') {
+    // A timed session can also end while its controls have keyboard focus.
+    if (document.activeElement === primaryPlaybackButton.current ||
+        document.activeElement === endSessionButton.current) {
+      restorePlaybackFocus.current = true
+    }
     const session = sessionRef.current
 
     sessionRef.current = null
@@ -560,7 +582,7 @@ function NoisePlayer() {
             className={`relative flex min-h-20 items-center gap-3 rounded-xl border p-4 pr-12 text-left sm:min-h-32 sm:flex-col sm:justify-center sm:gap-2 sm:p-5 sm:text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
                selectedSound === id
                  ? 'border-sage bg-soft-sage ring-1 ring-inset ring-sage enabled:hover:bg-soft-sage-dark'
-                 : 'border-secondary/50 bg-white enabled:hover:border-sage enabled:hover:bg-pale-sage'
+                 : 'border-secondary bg-white enabled:hover:border-sage enabled:hover:bg-pale-sage'
              }`}
           >
             {selectedSound === id && (
@@ -695,7 +717,8 @@ function NoisePlayer() {
                   setCustomHours(event.target.value)
                 }
                 aria-describedby="custom-duration-feedback"
-                className="w-full min-w-0 rounded-lg border border-secondary/50 bg-white px-3 py-3 transition-colors duration-200 enabled:hover:border-sage focus:border-sage disabled:opacity-60 sm:px-4"
+                aria-invalid={!isCustomValid}
+                className="w-full min-w-0 rounded-lg border border-secondary bg-white px-3 py-3 transition-colors duration-200 enabled:hover:border-sage focus:border-sage disabled:opacity-60 sm:px-4"
               />
             </div>
 
@@ -719,7 +742,8 @@ function NoisePlayer() {
                   setCustomMinutes(event.target.value)
                 }
                 aria-describedby="custom-duration-feedback"
-                className="w-full min-w-0 rounded-lg border border-secondary/50 bg-white px-3 py-3 transition-colors duration-200 enabled:hover:border-sage focus:border-sage disabled:opacity-60 sm:px-4"
+                aria-invalid={!isCustomValid}
+                className="w-full min-w-0 rounded-lg border border-secondary bg-white px-3 py-3 transition-colors duration-200 enabled:hover:border-sage focus:border-sage disabled:opacity-60 sm:px-4"
               />
             </div>
           </div>
@@ -754,7 +778,7 @@ function NoisePlayer() {
                 setDuration(event.target.value)
                 setMessage('')
               }}
-              className="min-h-12 w-full appearance-none rounded-xl border border-secondary/50 bg-white py-3 pl-4 pr-11 text-sm transition-colors duration-200 enabled:cursor-pointer enabled:hover:border-sage disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="min-h-12 w-full appearance-none rounded-xl border border-secondary bg-white py-3 pl-4 pr-11 text-sm transition-colors duration-200 enabled:cursor-pointer enabled:hover:border-sage disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               <option value="">{isActive ? 'No timer' : 'Duration (optional)'}</option>
 
@@ -780,13 +804,10 @@ function NoisePlayer() {
 
           {/* Play or Stop */}
           <button
+            ref={primaryPlaybackButton}
             type="button"
             disabled={isActive ? false : !canPlay}
-            onClick={
-              isActive
-                ? () => finishSession()
-                : startSession
-            }
+            onClick={(event) => runPlaybackAction(event, isActive ? finishSession : startSession)}
             className="inline-flex min-h-12 w-full flex-1 items-center justify-center gap-3 rounded-full bg-sage px-6 py-3 font-semibold text-white transition-colors enabled:hover:bg-sage-dark enabled:hover:shadow-md motion-safe:transition-all motion-safe:duration-200 motion-safe:enabled:hover:-translate-y-0.5 motion-safe:enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:min-w-40"
           >
             {isActive ? (
@@ -814,13 +835,10 @@ function NoisePlayer() {
         /* Timed session controls */
         <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <button
+            ref={primaryPlaybackButton}
             type="button"
             disabled={busy}
-            onClick={
-              status === 'playing'
-                ? pauseSession
-                : resumeSession
-            }
+            onClick={(event) => runPlaybackAction(event, status === 'playing' ? pauseSession : resumeSession)}
             className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-sage px-6 py-3 font-semibold text-white transition-colors enabled:hover:bg-sage-dark enabled:hover:shadow-md motion-safe:transition-all motion-safe:duration-200 motion-safe:enabled:hover:-translate-y-0.5 motion-safe:enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {status === 'playing' ? (
@@ -845,8 +863,9 @@ function NoisePlayer() {
           </button>
 
           <button
+            ref={endSessionButton}
             type="button"
-            onClick={() => finishSession()}
+            onClick={(event) => runPlaybackAction(event, finishSession)}
             className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-soft-sage px-6 py-3 font-semibold transition-colors hover:bg-soft-sage-dark hover:shadow-sm motion-safe:transition-all motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0"
           >
             <Square
@@ -867,14 +886,9 @@ function NoisePlayer() {
         </p>
       )}
 
-      {message && (
-        <p
-          role="status"
-          className="mt-4 text-sm text-sage"
-        >
-          {message}
-        </p>
-      )}
+      <p role="status" aria-atomic="true" className={message ? 'mt-4 text-sm text-sage' : 'sr-only'}>
+        {message}
+      </p>
     </section>
   )
 }

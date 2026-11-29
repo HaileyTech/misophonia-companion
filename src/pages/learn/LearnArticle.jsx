@@ -1,5 +1,4 @@
-import { useEffect } from 'react'
-import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { learnArticles } from '../../data/learnArticles'
 
@@ -58,22 +57,8 @@ function ArticleBlock({ block, linkSections }) {
 
 function LearnArticle() {
   const { articleId } = useParams()
-  const { hash } = useLocation()
   const articleIndex = learnArticles.findIndex((item) => item.id === articleId)
   const article = learnArticles[articleIndex]
-
-  // Support table-of-contents links, direct section URLs and browser Back/Forward.
-  useEffect(() => {
-    if (!article || !hash) return
-    const frame = window.requestAnimationFrame(() => {
-      const section = document.getElementById(hash.slice(1))
-      if (section) {
-        section.focus({ preventScroll: true })
-        section.scrollIntoView({ block: 'start', behavior: 'instant' })
-      }
-    })
-    return () => window.cancelAnimationFrame(frame)
-  }, [article, hash])
 
   if (!article) return <Navigate to="/learn" replace />
 
@@ -101,7 +86,7 @@ function LearnArticle() {
           <ol className="list-decimal space-y-2 pl-5 text-sage">
             {article.sections.map((section) => (
               <li key={section.id}>
-                <Link to={`#${section.id}`} className="rounded-sm font-medium underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline">
+                <Link to={`#${section.id}`} className="rounded-sm font-medium underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline focus-visible:underline">
                   {section.title}
                 </Link>
               </li>
@@ -136,7 +121,7 @@ function LearnArticle() {
             {article.sources.map((source, index) => (
               <li key={index} className="pl-1">
                 {source.text}{' '}
-                <a href={source.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 rounded-sm font-medium text-sage underline underline-offset-2 transition-colors duration-200 hover:text-sage-dark" aria-label={`View source ${index + 1} (opens in a new tab)`}>
+                <a href={source.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 rounded-sm font-medium text-sage underline underline-offset-2 transition-colors duration-200 hover:text-sage-dark" aria-label={`View source ${index + 1}: ${source.text} (opens in a new tab)`}>
                   View source <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
                 </a>
               </li>

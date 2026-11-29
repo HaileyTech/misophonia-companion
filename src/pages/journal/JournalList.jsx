@@ -1,15 +1,15 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, Info, NotebookPen, Plus } from 'lucide-react'
 import JournalEntryCard from '../../components/journal/JournalEntryCard'
 import { filterAndSortEntries } from '../../utils/journalStorage'
 
-const selectClass = 'min-h-12 w-full cursor-pointer appearance-none rounded-xl border border-secondary/60 bg-white py-3 pl-4 pr-11 text-base transition-colors duration-200 hover:border-secondary focus:border-sage'
+const selectClass = 'min-h-12 w-full cursor-pointer appearance-none rounded-xl border border-secondary bg-white py-3 pl-4 pr-11 text-base transition-colors duration-200 hover:border-secondary focus:border-sage'
 
-function JournalSelect({ label, value, onChange, children }) {
+function JournalSelect({ label, value, onChange, children, selectRef }) {
   return (
     <div className="relative min-w-0">
-      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className={selectClass}>
+      <select ref={selectRef} aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className={selectClass}>
         {children}
       </select>
       <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
@@ -26,6 +26,7 @@ function AddEntryLink({ children }) {
 }
 
 function JournalList({ entries, storageError }) {
+  const filterRef = useRef(null)
   const [filter, setFilter] = useState('all')
   const [filterValue, setFilterValue] = useState('')
   const [sort, setSort] = useState('newest')
@@ -36,6 +37,11 @@ function JournalList({ entries, storageError }) {
   function changeFilter(value) {
     setFilter(value)
     setFilterValue('')
+  }
+
+  function clearFilter() {
+    filterRef.current?.focus()
+    changeFilter('all')
   }
 
   return (
@@ -60,7 +66,7 @@ function JournalList({ entries, storageError }) {
           <>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
               <div className="grid min-w-0 flex-1 basis-full grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-2xl lg:basis-auto">
-                <JournalSelect label="Filter journal entries" value={filter} onChange={changeFilter}>
+                <JournalSelect selectRef={filterRef} label="Filter journal entries" value={filter} onChange={changeFilter}>
                   <option value="all">Filter: All entries</option>
                   <option value="date">Filter: Date</option>
                   <option value="situation">Filter: Situation</option>
@@ -78,21 +84,24 @@ function JournalList({ entries, storageError }) {
             {filter !== 'all' && (
               <div className="mb-4 flex flex-wrap items-end gap-3 rounded-xl bg-pale-sage p-4">
                 <div className="min-w-0 w-full max-w-xs">
-                  {filter === 'date' && <><label htmlFor="filter-date" className="mb-2 block text-sm font-medium">Choose a date</label><input id="filter-date" type="date" value={filterValue} onChange={(event) => setFilterValue(event.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-secondary/60 bg-white px-4 py-3 text-base transition-colors duration-200 hover:border-secondary focus:border-sage" /></>}
+                  {filter === 'date' && <><label htmlFor="filter-date" className="mb-2 block text-sm font-medium">Choose a date</label><input id="filter-date" type="date" value={filterValue} onChange={(event) => setFilterValue(event.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-secondary bg-white px-4 py-3 text-base transition-colors duration-200 hover:border-secondary focus:border-sage" /></>}
                   {filter === 'situation' && <><p className="mb-2 text-sm font-medium">Choose a situation</p><JournalSelect label="Choose a situation" value={filterValue} onChange={setFilterValue}><option value="">All situations</option>{situations.map((situation) => <option key={situation} value={situation}>{situation}</option>)}</JournalSelect></>}
                   {filter === 'intensity' && <><p className="mb-2 text-sm font-medium">Choose an intensity</p><JournalSelect label="Choose an intensity" value={filterValue} onChange={setFilterValue}><option value="">All intensities</option>{[1, 2, 3, 4, 5].map((number) => <option key={number} value={number}>{number} out of 5</option>)}<option value="unrated">Not rated</option></JournalSelect></>}
                 </div>
-                <button type="button" onClick={() => changeFilter('all')} className="min-h-11 rounded-lg px-3 py-2 text-sm font-semibold text-sage underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline">Clear filter</button>
-                <p role="status" className="w-full text-sm text-secondary">Showing {visibleEntries.length} of {entries.length} entries</p>
+                <button type="button" onClick={clearFilter} className="min-h-11 rounded-lg px-3 py-2 text-sm font-semibold text-sage underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline">Clear filter</button>
+                <p aria-hidden="true" className="w-full text-sm text-secondary">Showing {visibleEntries.length} of {entries.length} entries</p>
               </div>
             )}
+            <p role="status" aria-atomic="true" className="sr-only">
+              Showing {visibleEntries.length} of {entries.length} entries
+            </p>
             {visibleEntries.length > 0 ? (
               <div className="space-y-4">{visibleEntries.map((entry) => <JournalEntryCard key={entry.id} entry={entry} />)}</div>
             ) : (
               <div className="rounded-2xl border border-secondary/40 bg-white p-8 text-center">
                 <h3 className="text-lg font-bold">No matching entries</h3>
                 <p className="mt-2 text-sm">Try changing or clearing your filter to see other entries.</p>
-                <button type="button" onClick={() => changeFilter('all')} className="mt-3 min-h-11 rounded-sm py-2 font-semibold text-sage underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline">Show all entries</button>
+                <button type="button" onClick={clearFilter} className="mt-3 min-h-11 rounded-sm py-2 font-semibold text-sage underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline">Show all entries</button>
               </div>
             )}
           </>

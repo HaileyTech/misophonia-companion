@@ -114,7 +114,7 @@ function ImageCredits() {
                   rel="noopener noreferrer"
                   className={linkClass}
                 >
-                  {credit.title}
+                  {credit.title}<span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 {" "}by {credit.creator}, via {credit.source}.
                 Used under the{" "}
@@ -124,7 +124,7 @@ function ImageCredits() {
                   rel="noopener noreferrer"
                   className={linkClass}
                 >
-                  {credit.license}
+                  {credit.license}<span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 .
               </p>

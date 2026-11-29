@@ -11,7 +11,7 @@
   --color-pale-sage: #E4EEEA;
   --color-background: #F7F7F3;
   --color-charcoal: #26332F;
-  --color-secondary: #66736E;
+  --color-secondary: #596761;
   --color-soft-sage: #DCE6E1;
   --color-soft-sage-dark: #C8D6CF; /* Darker shade for hover states */
   --color-warm-sand: #F1E8DD;
@@ -89,5 +89,15 @@
     max-width: 1280px;
     margin-inline: auto;
     padding-inline: clamp(16px, 5vw, 64px);
+  }
+}
+
+/* Respect system motion preferences, including color/size transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

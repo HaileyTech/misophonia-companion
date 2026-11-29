@@ -95,7 +95,7 @@ function GentleReminder() {
                   motion-safe:duration-200 ${
                     index === activeIndex
                       ? 'w-5 bg-sage sm:w-7'
-                      : 'w-2 bg-secondary/30 group-hover:bg-secondary/60'
+                      : 'w-2 bg-secondary group-hover:bg-sage-dark'
                   }`}
               />
             </button>
