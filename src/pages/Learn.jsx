@@ -42,9 +42,9 @@ function Learn() {
           connects you with questionnaires, peer communities, research
           organizations, and information about professional guidance.
         </p>
-        <Link to="/find-support" className="group inline-flex w-fit items-center gap-2 font-semibold text-sage hover:underline">
+        <Link to="/find-support" className="group inline-flex min-h-11 w-fit items-center gap-2 rounded-sm py-2 text-base font-semibold text-sage transition-colors duration-200 hover:text-sage-dark hover:underline underline-offset-4">
           Explore support resources
-          <ArrowRight size={18} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+          <ArrowRight size={18} aria-hidden="true" className="shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1.5" />
         </Link>
       </aside>
     </div>

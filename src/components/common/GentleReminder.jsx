@@ -26,7 +26,7 @@ function GentleReminder() {
 
   return (
     <section
-      className="mx-auto mt-12 w-full max-w-3xl px-5"
+      className="mx-auto mt-12 w-full max-w-3xl px-3 sm:px-5"
       aria-label="Gentle reminders"
     >
 
@@ -36,16 +36,16 @@ function GentleReminder() {
         {/* Decorative Back Cards */}
         <div
           aria-hidden="true"
-          className="absolute -inset-x-5 inset-y-6 -z-20 rounded-2xl bg-warm-sand/35"
+          className="absolute -inset-x-3 sm:-inset-x-5 inset-y-6 -z-20 rounded-2xl bg-warm-sand/35"
         />
 
         <div
           aria-hidden="true"
-          className="absolute -inset-x-3 inset-y-3 -z-10 rounded-2xl bg-warm-sand/65"
+          className="absolute -inset-x-1.5 sm:-inset-x-3 inset-y-3 -z-10 rounded-2xl bg-warm-sand/65"
         />
 
         {/* Main Reminder Card */}
-        <div className="flex min-h-52 flex-col justify-center gap-7 rounded-2xl bg-warm-sand px-8 py-7 sm:px-12">
+        <div className="flex min-h-52 flex-col justify-center gap-5 rounded-2xl bg-warm-sand px-5 py-6 sm:gap-7 sm:px-12 sm:py-7">
 
           <span className="w-fit rounded-full bg-black/5 px-4 py-2 text-sm">
             A gentle reminder
@@ -63,15 +63,18 @@ function GentleReminder() {
 
       {/* Carousel Controls */}
       <div className="mt-4 flex justify-center">
-        <div className="flex items-center gap-2 rounded-lg bg-warm-sand px-2 py-1">
+        <div className="flex items-center gap-1 rounded-xl bg-warm-sand px-2 py-1 sm:gap-2">
 
           <button
             type="button"
             onClick={previousReminder}
             aria-label="Previous reminder"
-            className="rounded-md p-1 hover:bg-black/5"
+            className="flex h-11 w-11 items-center justify-center
+            rounded-lg transition-colors duration-200
+            hover:bg-black/10 active:bg-black/15
+            sm:h-11 sm:w-11"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={20} aria-hidden="true" />
           </button>
 
           {/* Pagination Indicators */}
@@ -82,14 +85,18 @@ function GentleReminder() {
               onClick={() => setActiveIndex(index)}
               aria-label={`Show reminder ${index + 1} of ${reminders.length}`}
               aria-current={index === activeIndex ? 'true' : undefined}
-              className="flex h-8 min-w-5 items-center justify-center rounded-full"
+              className="group flex h-11 min-w-6 items-center
+              justify-center rounded-full
+              sm:h-11 sm:min-w-8"
             >
               <span
-                className={`h-2 rounded-full transition-all ${
-                  index === activeIndex
-                    ? 'w-7 bg-sage'
-                    : 'w-2 bg-secondary/30'
-                }`}
+                className={`h-2 rounded-full transition-colors
+                  motion-safe:transition-all
+                  motion-safe:duration-200 ${
+                    index === activeIndex
+                      ? 'w-5 bg-sage sm:w-7'
+                      : 'w-2 bg-secondary/30 group-hover:bg-secondary/60'
+                  }`}
               />
             </button>
           ))}
@@ -98,9 +105,12 @@ function GentleReminder() {
             type="button"
             onClick={nextReminder}
             aria-label="Next reminder"
-            className="rounded-md p-1 hover:bg-black/5"
+            className="flex h-11 w-11 items-center justify-center
+            rounded-lg transition-colors duration-200
+            hover:bg-black/10 active:bg-black/15
+            sm:h-11 sm:w-11"
           >
-            <ChevronRight size={20} />
+            <ChevronRight size={20} aria-hidden="true" />
           </button>
 
         </div>

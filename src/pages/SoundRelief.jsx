@@ -24,7 +24,7 @@ function SoundRelief() {
       <NoisePlayer />
 
       {/* Sound player disclaimer */}
-      <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-secondary">
+      <div className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-secondary">
         <Info
           size={16}
           className="mt-0.5 shrink-0"
@@ -51,14 +51,14 @@ function SoundRelief() {
           everyday lives.
         </p>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {soundReliefTools.map((tool) => (
             <ToolCard key={tool.id} tool={tool} />
           ))}
         </div>
 
         {/* Tool disclaimer */}
-        <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-secondary">
+        <div className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-secondary">
           <Info
             size={16}
             className="mt-0.5 shrink-0"

@@ -48,13 +48,14 @@ export function createNoiseBuffer(audioContext, type) {
     }
   }
 
-  // Smooth the transition where the buffer loops
+  // Use an equal-power crossfade to reduce volume dips at the loop seam
   for (let i = 0; i < overlap; i++) {
-    const blend = i / overlap
+    const angle =
+      (i / Math.max(1, overlap - 1)) * (Math.PI / 2)
 
     samples[i] =
-      samples[length + i] * (1 - blend) +
-      samples[i] * blend
+      samples[length + i] * Math.cos(angle) +
+      samples[i] * Math.sin(angle)
   }
 
   // Normalize the waveform to avoid digital clipping

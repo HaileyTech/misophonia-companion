@@ -11,7 +11,7 @@ function ToolCard({ tool, compact = false }) {
   } = tool
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-secondary/40 bg-white p-3">
+    <article className="flex h-full flex-col rounded-2xl border border-secondary/40 bg-white p-3 transition-colors duration-200 hover:border-sage/60 focus-within:border-sage/60">
 
       {/* Tool illustration */}
       <div
@@ -43,14 +43,16 @@ function ToolCard({ tool, compact = false }) {
       {/* Tool link */}
       <Link
         to={path}
-        className="group mt-auto inline-flex w-fit items-center gap-1.5 px-1 py-2 text-sm font-semibold text-sage hover:underline"
+        className={`group mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-sm px-1 py-2 font-semibold text-sage transition-colors duration-200 hover:text-sage-dark hover:underline underline-offset-4 ${
+          compact ? 'text-sm' : 'text-base'
+        }`}
       >
         {compact ? title : linkText}
 
         <ArrowRight
           size={16}
           aria-hidden="true"
-          className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+          className="shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1.5"
         />
       </Link>
 

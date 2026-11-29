@@ -22,12 +22,24 @@ function ToolDetails() {
   return (
     <div className="page-container py-8 sm:py-10">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-secondary">
-        <Link to="/sound-relief" className="hover:text-sage hover:underline">
+      <nav
+        aria-label="Breadcrumb"
+        className="mb-6 flex flex-wrap items-center gap-2 text-sm text-secondary"
+      >
+        <Link
+          to="/sound-relief"
+          className="rounded-sm font-medium text-sage
+          underline underline-offset-2
+          transition-colors duration-200 hover:text-sage-dark"
+        >
           Sound Relief
         </Link>
+
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{tool.title}</span>
+
+        <span aria-current="page" className="font-medium text-charcoal">
+          {tool.title}
+        </span>
       </nav>
 
       {/* Tool introduction */}
@@ -59,13 +71,7 @@ function ToolDetails() {
           Types to explore
         </h2>
 
-        <div
-          className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${
-            details.types.length === 4
-              ? 'mx-auto max-w-[50rem] lg:grid-cols-2'
-              : 'lg:grid-cols-3'
-          }`}
-        >
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {details.types.map((type) => (
             <ToolTypeCard key={type.title} type={type} />
           ))}
@@ -81,8 +87,8 @@ function ToolDetails() {
 
           <p>
             {tool.id === 'sound-machines'
-              ? 'Images in this section are AI-generated illustrations provided for illustrative purposes.'
-              : 'Images are provided for illustrative purposes and include photographs and AI-generated illustrations.'}
+              ? 'Images in this section are AI-generated examples of general product types.'
+              : 'Images in this section include photographs and AI-generated illustrations for educational purposes.'}
             {' '}
             <Link
               to="/sources#image-credits"
@@ -125,7 +131,10 @@ function ToolDetails() {
 
       {/* Hearing-health resource: Earplugs and Headphones only */}
       {details.hearingResource && (
-        <section className="mt-9" aria-labelledby="hearing-heading">
+        <section
+          className="mt-9 max-w-[85ch]"
+          aria-labelledby="hearing-heading"
+        >
           <h2 id="hearing-heading" className="mb-3 text-2xl font-bold">
             {details.hearingResource.title}
           </h2>
@@ -134,14 +143,23 @@ function ToolDetails() {
             href={details.hearingResource.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 font-semibold text-sage hover:underline"
+            className="group inline-flex min-h-11 w-fit items-center
+            gap-2 rounded-sm py-2 font-semibold text-sage
+            underline underline-offset-4
+            transition-colors duration-200
+            hover:text-sage-dark"
           >
             {details.hearingResource.linkText}
+
             <ArrowUpRight
-              size={17}
+              size={18}
               aria-hidden="true"
-              className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+              className="shrink-0 motion-safe:transition-transform
+              motion-safe:duration-200
+              motion-safe:group-hover:translate-x-1
+              motion-safe:group-hover:-translate-y-1"
             />
+
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </section>
@@ -157,7 +175,7 @@ function ToolDetails() {
         <h2 id="other-tools-heading" className="mb-4 text-2xl font-bold">
           Explore other tools
         </h2>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {otherTools.map((otherTool) => (
             <ToolCard key={otherTool.id} tool={otherTool} compact />
           ))}
@@ -167,13 +185,21 @@ function ToolDetails() {
       {/* Return to the main Sound Relief page */}
       <Link
         to="/sound-relief"
-        className="group mt-8 inline-flex items-center gap-2 font-semibold text-sage hover:underline"
+        className="group mt-8 inline-flex min-h-11 w-fit
+        items-center gap-2 rounded-sm py-2
+        text-base font-semibold text-sage
+        transition-colors duration-200
+        hover:text-sage-dark hover:underline
+        underline-offset-4"
       >
         <ArrowLeft
           size={18}
           aria-hidden="true"
-          className="motion-safe:transition-transform motion-safe:group-hover:-translate-x-1"
+          className="shrink-0 motion-safe:transition-transform
+          motion-safe:duration-200
+          motion-safe:group-hover:-translate-x-1.5"
         />
+
         Back to Sound Relief
       </Link>
     </div>

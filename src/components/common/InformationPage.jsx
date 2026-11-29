@@ -17,11 +17,11 @@ function InformationListItem({ item }) {
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1 font-medium text-sage underline underline-offset-2 hover:text-charcoal"
+          className="group inline-flex items-center gap-1 rounded-sm font-medium text-sage underline underline-offset-2 transition-colors duration-200 hover:text-sage-dark"
           aria-label={`View source: ${item.text} (opens in a new tab)`}
         >
           View source
-          <ArrowUpRight size={14} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+          <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1" />
         </a>
       </>
     )
@@ -35,7 +35,7 @@ function InformationListItem({ item }) {
 
   return (
     <>
-      <Link to={to} className="font-semibold text-sage underline underline-offset-2 hover:text-charcoal">
+      <Link to={to} className="rounded-sm font-semibold text-sage underline underline-offset-2 transition-colors duration-200 hover:text-sage-dark">
         {label}
       </Link>
       <strong>:</strong>{item.text.slice(colon + 1)}

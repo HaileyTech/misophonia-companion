@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import IntensitySelector from './IntensitySelector'
 import { todayDate } from '../../utils/journalStorage'
 
-const inputClass = 'w-full rounded-lg border border-secondary/40 bg-white px-4 py-3 text-base placeholder:text-secondary/80'
+const inputClass = 'min-h-12 w-full min-w-0 rounded-lg border border-secondary/60 bg-white px-4 py-3 text-base placeholder:text-secondary transition-colors duration-200 hover:border-secondary focus:border-sage'
 
 function JournalEntryForm({ entry = null, onSave, storageError }) {
   const navigate = useNavigate()
@@ -69,8 +69,8 @@ function JournalEntryForm({ entry = null, onSave, storageError }) {
         </div>
         {(storageError || error) && <p role="alert" className="rounded-lg bg-warm-sand p-4 text-sm text-red-800">{storageError || error}</p>}
         <div className="flex flex-wrap justify-between gap-4 pt-2">
-          <Link to={cancelPath} className="inline-flex w-full items-center justify-center rounded-full bg-soft-sage px-8 py-3 font-semibold hover:bg-soft-sage-dark sm:w-2/5">Cancel</Link>
-          <button type="submit" disabled={Boolean(storageError)} className="w-full rounded-full bg-sage px-8 py-3 font-semibold text-white enabled:hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50 sm:w-2/5">Save</button>
+          <Link to={cancelPath} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-soft-sage px-8 py-3 font-semibold hover:bg-soft-sage-dark transition-colors duration-200 motion-safe:transition-all motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 hover:shadow-md active:shadow-none sm:w-2/5">Cancel</Link>
+          <button type="submit" disabled={Boolean(storageError)} className="min-h-12 w-full rounded-full bg-sage px-8 py-3 font-semibold text-white enabled:hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50 transition-colors duration-200 motion-safe:transition-all motion-safe:enabled:hover:-translate-y-0.5 motion-safe:enabled:active:translate-y-0 enabled:hover:shadow-md active:shadow-none sm:w-2/5">Save</button>
         </div>
       </form>
     </div>

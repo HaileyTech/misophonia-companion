@@ -6,9 +6,10 @@ function IntensitySelector({ value, onChange }) {
         <p aria-hidden="true" className="font-semibold">How intense did your reaction feel?</p>
         <button
           type="button"
+          aria-label="Clear intensity rating"
           onClick={() => onChange(null)}
           disabled={value === null}
-          className="rounded-full bg-sage px-3 py-1 text-xs font-medium text-white enabled:hover:bg-sage-dark disabled:invisible"
+          className="min-h-9 rounded-full bg-soft-sage px-4 py-1 text-sm font-medium text-sage transition-colors duration-200 enabled:hover:bg-soft-sage-dark disabled:invisible"
         >
           Clear
         </button>
@@ -24,7 +25,7 @@ function IntensitySelector({ value, onChange }) {
               onChange={() => onChange(number)}
               className="peer sr-only"
             />
-            <span className={`flex h-16 items-center justify-center rounded-xl border font-heading text-2xl font-bold transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-sage sm:h-20 sm:text-3xl ${value === number ? 'border-sage bg-soft-sage' : 'border-secondary/50 bg-white hover:bg-soft-sage-dark'}`}>
+            <span className={`flex h-16 items-center justify-center rounded-xl border font-heading text-2xl font-bold transition-colors duration-200 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-sage sm:h-20 sm:text-3xl ${value === number ? 'border-sage bg-soft-sage text-sage ring-1 ring-inset ring-sage' : 'border-secondary/60 bg-white hover:border-sage hover:bg-pale-sage'}`}>
               {number}
             </span>
           </label>

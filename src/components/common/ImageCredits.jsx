@@ -61,14 +61,14 @@ const generatedImages = [
 ]
 
 const linkClass =
-  "font-medium text-sage underline underline-offset-2 hover:text-charcoal"
+  "rounded-sm font-medium text-sage underline underline-offset-2 transition-colors duration-200 hover:text-sage-dark"
 
 function ImageCredits() {
   return (
     <section
       id="image-credits"
       aria-labelledby="image-credits-heading"
-      className="mt-12 scroll-mt-32"
+      className="mt-12 scroll-mt-4"
     >
       <h2
         id="image-credits-heading"

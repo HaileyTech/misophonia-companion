@@ -10,6 +10,7 @@ import {
   Square,
   Upload,
   ChevronDown,
+  Check,
 } from 'lucide-react'
 
 import { createNoiseBuffer } from '../../utils/noiseGenerator'
@@ -498,7 +499,7 @@ function NoisePlayer() {
   return (
     <section
       aria-labelledby="sound-player-heading"
-      className="rounded-2xl border border-secondary/50 bg-white p-5 sm:p-8"
+      className="rounded-2xl border border-secondary/50 bg-white p-4 sm:p-8"
     >
       {/* Player heading and status */}
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
@@ -512,7 +513,7 @@ function NoisePlayer() {
 
           <p className="mt-1 text-sm sm:text-base">
             {isActive
-              ? 'Choose a background sound'
+              ? 'You can switch sounds while listening.'
               : 'Choose a background sound to get started'}
           </p>
         </div>
@@ -522,10 +523,12 @@ function NoisePlayer() {
           className={`rounded-full px-4 py-1.5 text-sm ${
             status === 'playing'
               ? 'bg-soft-sage text-sage'
-              : 'bg-warm-sand text-charcoal'
+               : status === 'paused'
+                 ? 'bg-blue-gray text-charcoal'
+                 : 'bg-warm-sand text-charcoal'
           }`}
         >
-          {statusLabels[status]}
+          {status === 'idle' && busy ? 'Starting…' : statusLabels[status]}
         </span>
       </div>
 
@@ -554,24 +557,32 @@ function NoisePlayer() {
             disabled={busy}
             aria-pressed={selectedSound === id}
             onClick={() => selectSound(id)}
-            className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-secondary/50 p-5 transition-colors ${
-              selectedSound === id
-                ? 'bg-soft-sage'
-                : 'bg-white enabled:hover:bg-pale-sage'
-            }`}
+            className={`relative flex min-h-20 items-center gap-3 rounded-xl border p-4 pr-12 text-left sm:min-h-32 sm:flex-col sm:justify-center sm:gap-2 sm:p-5 sm:text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
+               selectedSound === id
+                 ? 'border-sage bg-soft-sage ring-1 ring-inset ring-sage enabled:hover:bg-soft-sage-dark'
+                 : 'border-secondary/50 bg-white enabled:hover:border-sage enabled:hover:bg-pale-sage'
+             }`}
           >
+            {selectedSound === id && (
+              <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-sage text-white">
+                <Check size={15} strokeWidth={2.5} aria-hidden="true" />
+              </span>
+            )}
+
             <Icon
               size={32}
               strokeWidth={1.7}
+              className="shrink-0"
               aria-hidden="true"
             />
 
-            <span className="font-heading text-lg font-bold">
-              {title}
-            </span>
-
-            <span className="text-sm">
-              {description}
+            <span className="flex min-w-0 flex-col gap-1 sm:gap-2">
+              <span className="font-heading text-lg font-bold">
+                {title}
+              </span>
+              <span className="text-sm">
+                {description}
+              </span>
             </span>
           </button>
         ))}
@@ -590,7 +601,7 @@ function NoisePlayer() {
             aria-valuemin={0}
             aria-valuemax={totalSeconds}
             aria-valuenow={elapsed}
-            className="h-2 overflow-hidden rounded-full bg-gray-200"
+            className="h-2.5 overflow-hidden rounded-full bg-blue-gray"
           >
             <div
               className="h-full rounded-full bg-sage"
@@ -598,7 +609,7 @@ function NoisePlayer() {
             />
           </div>
 
-          <div className="mt-2 flex justify-between text-sm tabular-nums">
+          <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-sm tabular-nums">
             <span>
               {formatTime(elapsed, totalSeconds >= 3600)} elapsed
             </span>
@@ -626,7 +637,9 @@ function NoisePlayer() {
             disabled={busy}
             aria-label={isMuted ? 'Unmute sound' : 'Mute sound'}
             title={isMuted ? 'Unmute sound' : 'Mute sound'}
-            className="shrink-0 rounded-lg p-1 transition-colors hover:bg-pale-sage hover:text-sage"
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 enabled:hover:bg-pale-sage enabled:hover:text-sage disabled:cursor-not-allowed disabled:opacity-60 ${
+               isMuted ? 'bg-soft-sage text-sage' : 'text-charcoal'
+             }`}
           >
             {isMuted ? (
               <VolumeOff size={23} aria-hidden="true" />
@@ -645,10 +658,10 @@ function NoisePlayer() {
             disabled={busy}
             onChange={changeVolume}
             aria-valuetext={`${volume} percent`}
-            className="w-full cursor-pointer accent-sage"
+            className="h-8 min-w-0 flex-1 cursor-pointer accent-sage disabled:cursor-not-allowed"
           />
 
-          <span className="w-12 text-right text-sm tabular-nums">
+          <span className="w-12 shrink-0 text-right text-sm font-medium tabular-nums">
             {volume}%
           </span>
         </div>
@@ -656,7 +669,7 @@ function NoisePlayer() {
 
       {/* Custom duration inputs */}
       {!isActive && duration === 'custom' && (
-        <div className="mt-6 rounded-xl bg-background p-4 sm:p-5">
+        <div className="mt-6 rounded-xl border border-secondary/30 bg-background p-4 sm:p-5">
           <h3 className="mb-3 font-semibold">
             Custom duration
           </h3>
@@ -681,7 +694,8 @@ function NoisePlayer() {
                 onChange={(event) =>
                   setCustomHours(event.target.value)
                 }
-                className="w-full rounded-lg border border-secondary/40 bg-white px-4 py-3"
+                aria-describedby="custom-duration-feedback"
+                className="w-full min-w-0 rounded-lg border border-secondary/50 bg-white px-3 py-3 transition-colors duration-200 enabled:hover:border-sage focus:border-sage disabled:opacity-60 sm:px-4"
               />
             </div>
 
@@ -704,12 +718,14 @@ function NoisePlayer() {
                 onChange={(event) =>
                   setCustomMinutes(event.target.value)
                 }
-                className="w-full rounded-lg border border-secondary/40 bg-white px-4 py-3"
+                aria-describedby="custom-duration-feedback"
+                className="w-full min-w-0 rounded-lg border border-secondary/50 bg-white px-3 py-3 transition-colors duration-200 enabled:hover:border-sage focus:border-sage disabled:opacity-60 sm:px-4"
               />
             </div>
           </div>
 
           <p
+            id="custom-duration-feedback"
             aria-live="polite"
             className={`mt-3 text-sm ${
               isCustomValid
@@ -729,7 +745,7 @@ function NoisePlayer() {
         <div className="mt-7 flex flex-wrap items-center gap-4">
 
           {/* Duration dropdown */}
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <select
               aria-label="Session duration (optional)"
               value={duration}
@@ -738,9 +754,9 @@ function NoisePlayer() {
                 setDuration(event.target.value)
                 setMessage('')
               }}
-              className="min-w-36 appearance-none rounded-xl border border-secondary/50 bg-white py-3 pl-4 pr-11 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-12 w-full appearance-none rounded-xl border border-secondary/50 bg-white py-3 pl-4 pr-11 text-sm transition-colors duration-200 enabled:cursor-pointer enabled:hover:border-sage disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
-              <option value="">Duration</option>
+              <option value="">{isActive ? 'No timer' : 'Duration (optional)'}</option>
 
               {durations.map((minutes) => (
                 <option key={minutes} value={minutes}>
@@ -771,7 +787,7 @@ function NoisePlayer() {
                 ? () => finishSession()
                 : startSession
             }
-            className="inline-flex min-w-40 flex-1 items-center justify-center gap-3 rounded-full bg-sage px-6 py-3 font-semibold text-white transition-colors enabled:hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-12 w-full flex-1 items-center justify-center gap-3 rounded-full bg-sage px-6 py-3 font-semibold text-white transition-colors enabled:hover:bg-sage-dark enabled:hover:shadow-md motion-safe:transition-all motion-safe:duration-200 motion-safe:enabled:hover:-translate-y-0.5 motion-safe:enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:min-w-40"
           >
             {isActive ? (
               <>
@@ -805,7 +821,7 @@ function NoisePlayer() {
                 ? pauseSession
                 : resumeSession
             }
-            className="inline-flex items-center justify-center gap-3 rounded-full bg-sage px-6 py-3 font-semibold text-white transition-colors enabled:hover:bg-sage-dark disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-sage px-6 py-3 font-semibold text-white transition-colors enabled:hover:bg-sage-dark enabled:hover:shadow-md motion-safe:transition-all motion-safe:duration-200 motion-safe:enabled:hover:-translate-y-0.5 motion-safe:enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {status === 'playing' ? (
               <>
@@ -831,7 +847,7 @@ function NoisePlayer() {
           <button
             type="button"
             onClick={() => finishSession()}
-            className="inline-flex items-center justify-center gap-3 rounded-full bg-soft-sage px-6 py-3 font-semibold transition-colors hover:bg-soft-sage-dark"
+            className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-soft-sage px-6 py-3 font-semibold transition-colors hover:bg-soft-sage-dark hover:shadow-sm motion-safe:transition-all motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0"
           >
             <Square
               size={16}
@@ -845,7 +861,7 @@ function NoisePlayer() {
 
       {/* Clarify that duration is optional */}
       {!isActive && duration === '' && (
-        <p className="mt-3 text-xs text-secondary">
+        <p className="mt-3 text-sm leading-relaxed text-secondary">
           Leave the duration unselected to play continuously
           until you press Stop.
         </p>

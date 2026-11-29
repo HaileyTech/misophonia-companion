@@ -27,8 +27,8 @@ function DeleteConfirmationModal({ title, onCancel, onConfirm, error }) {
       <p id="delete-description" className="mt-5 break-words leading-relaxed">Are you sure you want to delete “{title}”? This action cannot be undone.</p>
       {error && <p role="alert" className="mt-3 text-sm text-red-800">{error}</p>}
       <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <button ref={cancelRef} type="button" onClick={onCancel} className="rounded-full bg-soft-sage px-5 py-3 font-semibold hover:bg-soft-sage-dark">Cancel</button>
-        <button type="button" onClick={onConfirm} className="rounded-full bg-[#99483f] px-5 py-3 font-semibold text-white hover:bg-[#803b34]">Delete Entry</button>
+        <button ref={cancelRef} type="button" onClick={onCancel} className="min-h-12 rounded-full bg-soft-sage px-5 py-3 font-semibold transition-colors duration-200 hover:bg-soft-sage-dark">Cancel</button>
+        <button type="button" onClick={onConfirm} className="min-h-12 rounded-full bg-[#99483f] px-5 py-3 font-semibold text-white transition-colors duration-200 hover:bg-[#803b34]">Delete Entry</button>
       </div>
     </dialog>
   )

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Info } from 'lucide-react'
 
 import SupportResourceCard from '../components/common/SupportResourceCard'
-import { supportCategories, filterResources } from '../data/supportResources'
+import { supportCategories, supportResources, filterResources } from '../data/supportResources'
 
 function FindSupport() {
   const [activeCategory, setActiveCategory] = useState('All resources')
@@ -24,17 +24,17 @@ function FindSupport() {
         </h2>
 
         {/* Resource category filters */}
-        <div role="group" aria-label="Filter resources by category" className="mb-6 flex flex-wrap gap-3">
+        <div role="group" aria-label="Filter resources by category" className="mb-3 flex flex-wrap gap-2 sm:gap-3">
           {supportCategories.map((category) => (
             <button
               key={category}
               type="button"
               aria-pressed={activeCategory === category}
               onClick={() => setActiveCategory(category)}
-              className={`rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
+              className={`min-h-11 rounded-full border px-3 py-2.5 sm:px-4 text-sm font-medium transition-colors duration-200 ${
                 activeCategory === category
-                  ? 'bg-sage text-white'
-                  : 'bg-charcoal/10 text-charcoal hover:bg-soft-sage'
+                  ? 'border-sage bg-sage font-semibold text-white'
+                  : 'border-transparent bg-charcoal/10 text-charcoal hover:border-sage/40 hover:bg-soft-sage active:bg-soft-sage-dark'
               }`}
             >
               {category}
@@ -42,9 +42,11 @@ function FindSupport() {
           ))}
         </div>
 
-        {/* Announce changes without adding visual clutter. */}
-        <p role="status" aria-atomic="true" className="sr-only">
-          Showing {visibleResources.length} resources: {activeCategory}.
+        {/* Visible count also announces changes to screen readers. */}
+        <p role="status" aria-atomic="true" className="mb-4 text-sm text-secondary">
+          {activeCategory === 'All resources'
+            ? `${supportResources.length} ${supportResources.length === 1 ? 'resource' : 'resources'}`
+            : `Showing ${visibleResources.length} of ${supportResources.length} resources`}
         </p>
 
         <div className="grid gap-4">
@@ -53,8 +55,8 @@ function FindSupport() {
           ))}
         </div>
 
-        <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-secondary">
-          <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <div className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-secondary">
+          <Info size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
           <p>
             Questionnaires and online communities are not substitutes for
             professional evaluation or individualized care. This toolkit does

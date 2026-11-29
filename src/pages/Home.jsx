@@ -40,9 +40,9 @@ function Home() {
     <>
       {/* Hero Section */}
       <section className="bg-pale-sage">
-        <div className="page-container py-12 sm:py-16">
+        <div className="page-container py-9 sm:py-16">
 
-          <p className="mb-8 text-xl font-medium text-sage">
+          <p className="mb-5 text-lg font-medium text-sage sm:mb-8 sm:text-xl">
             Welcome to Misophonia Companion
           </p>
 
@@ -57,29 +57,47 @@ function Home() {
           </p>
 
           {/* Hero Buttons */}
-          <div className="mt-9 flex flex-wrap gap-4 sm:gap-8">
+          <div className="mt-7 flex flex-wrap gap-3 sm:mt-9 sm:gap-8">
 
             <Link
               to="/sound-relief"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-sage px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-sage-dark"
+              className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full text-center sm:w-auto
+              bg-sage px-5 py-3.5 text-base sm:px-7 font-semibold text-white
+              transition-colors hover:bg-sage-dark
+              motion-safe:transition-all motion-safe:duration-200
+              motion-safe:hover:-translate-y-0.5
+              hover:shadow-md
+              motion-safe:active:translate-y-0 active:shadow-none
+              sm:text-lg"
             >
               Explore sound relief
               <ArrowRight
-                size={16}
+                size={19}
                 aria-hidden="true"
-                className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                className="shrink-0 motion-safe:transition-transform
+                motion-safe:duration-200
+                motion-safe:group-hover:translate-x-1"
               />
             </Link>
 
             <Link
               to="/learn"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-base font-semibold text-charcoal transition-colors hover:bg-soft-sage"
+              className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full text-center sm:w-auto
+              bg-white px-5 py-3.5 text-base sm:px-7 font-semibold text-charcoal
+              transition-colors hover:bg-soft-sage
+              motion-safe:transition-all motion-safe:duration-200
+              motion-safe:hover:-translate-y-0.5
+              hover:shadow-md
+              motion-safe:active:translate-y-0 active:shadow-none
+              sm:text-lg"
             >
               Learn about misophonia
               <ArrowRight
-                size={16}
+                size={19}
                 aria-hidden="true"
-                className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                className="shrink-0 motion-safe:transition-transform
+                motion-safe:duration-200
+                motion-safe:group-hover:translate-x-1"
               />
             </Link>
 

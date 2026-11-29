@@ -30,7 +30,7 @@ function JournalEntry({ entry, onDelete, storageError }) {
   return (
     <div className="page-container py-8 sm:py-10">
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-        <Link to="/journal" className="group inline-flex items-center gap-2 font-semibold text-sage hover:underline"><ArrowLeft size={19} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:-translate-x-1" />Back to journal</Link>
+        <Link to="/journal" className="group inline-flex min-h-11 items-center gap-2 rounded-sm py-2 font-semibold text-sage underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline"><ArrowLeft size={19} aria-hidden="true" className="shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-1.5" />Back to journal</Link>
         <span className="rounded-full bg-pale-sage px-4 py-1.5 text-sm text-sage">Saved entry</span>
       </div>
       <header className="border-b border-secondary/40 pb-5">
@@ -46,8 +46,8 @@ function JournalEntry({ entry, onDelete, storageError }) {
       </dl>
       {storageError && <p role="alert" className="mt-5 text-sm text-red-800">{storageError}</p>}
       <div className="mt-10 flex flex-wrap justify-between gap-4">
-        <Link to={`/journal/${entry.id}/edit`} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-soft-sage px-8 py-3 font-semibold hover:bg-soft-sage-dark sm:w-2/5"><Pencil size={19} aria-hidden="true" />Edit</Link>
-        <button type="button" disabled={Boolean(storageError)} onClick={() => { setError(''); setConfirmDelete(true) }} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-warm-sand px-8 py-3 font-semibold enabled:hover:bg-warm-sand/70 disabled:opacity-50 sm:w-2/5"><Trash2 size={20} aria-hidden="true" />Delete</button>
+        <Link to={`/journal/${entry.id}/edit`} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-soft-sage px-8 py-3 font-semibold hover:bg-soft-sage-dark transition-colors duration-200 motion-safe:transition-all motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 hover:shadow-md active:shadow-none sm:w-2/5"><Pencil size={19} aria-hidden="true" />Edit</Link>
+        <button type="button" disabled={Boolean(storageError)} onClick={() => { setError(''); setConfirmDelete(true) }} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-warm-sand px-8 py-3 font-semibold transition-colors duration-200 enabled:hover:bg-[#E8DACE] disabled:cursor-not-allowed disabled:opacity-50 sm:w-2/5"><Trash2 size={20} aria-hidden="true" />Delete</button>
       </div>
       {confirmDelete && <DeleteConfirmationModal title={entry.title} error={error} onCancel={() => setConfirmDelete(false)} onConfirm={deleteEntry} />}
     </div>

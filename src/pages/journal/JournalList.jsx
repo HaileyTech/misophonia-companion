@@ -4,7 +4,7 @@ import { ChevronDown, Info, NotebookPen, Plus } from 'lucide-react'
 import JournalEntryCard from '../../components/journal/JournalEntryCard'
 import { filterAndSortEntries } from '../../utils/journalStorage'
 
-const selectClass = 'w-full appearance-none rounded-xl border border-secondary/50 bg-white py-3 pl-4 pr-11 text-sm'
+const selectClass = 'min-h-12 w-full cursor-pointer appearance-none rounded-xl border border-secondary/60 bg-white py-3 pl-4 pr-11 text-base transition-colors duration-200 hover:border-secondary focus:border-sage'
 
 function JournalSelect({ label, value, onChange, children }) {
   return (
@@ -19,8 +19,8 @@ function JournalSelect({ label, value, onChange, children }) {
 
 function AddEntryLink({ children }) {
   return (
-    <Link to="/journal/new" className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full bg-sage px-5 py-3 text-sm font-semibold text-white hover:bg-sage-dark">
-      <Plus size={17} aria-hidden="true" />{children}
+    <Link to="/journal/new" className="inline-flex min-h-12 w-fit max-w-full items-center justify-center gap-2 rounded-full bg-sage px-4 py-3 text-center sm:px-6 text-base font-semibold text-white hover:bg-sage-dark transition-colors duration-200 motion-safe:transition-all motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 hover:shadow-md active:shadow-none">
+      <Plus size={17} aria-hidden="true" className="shrink-0" />{children}
     </Link>
   )
 }
@@ -50,7 +50,7 @@ function JournalList({ entries, storageError }) {
         {storageError ? (
           <p role="alert" className="rounded-xl border border-secondary/40 bg-white p-5 text-sm leading-relaxed">{storageError}</p>
         ) : entries.length === 0 ? (
-          <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-secondary/50 bg-white px-6 py-10 text-center sm:py-12">
+          <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-secondary/50 bg-white px-4 py-10 sm:px-6 text-center sm:py-12">
             <div className="mb-5 flex size-20 items-center justify-center rounded-full bg-soft-sage text-sage"><NotebookPen size={40} strokeWidth={1.6} aria-hidden="true" /></div>
             <h3 className="mb-3 text-xl font-bold sm:text-2xl">Your journal starts here</h3>
             <p className="mb-6 max-w-2xl leading-relaxed">You haven't created any entries yet. Whenever you're ready, you can write about an experience, reflect on how you felt, or record something that helped.</p>
@@ -78,11 +78,11 @@ function JournalList({ entries, storageError }) {
             {filter !== 'all' && (
               <div className="mb-4 flex flex-wrap items-end gap-3 rounded-xl bg-pale-sage p-4">
                 <div className="min-w-0 w-full max-w-xs">
-                  {filter === 'date' && <><label htmlFor="filter-date" className="mb-2 block text-sm font-medium">Choose a date</label><input id="filter-date" type="date" value={filterValue} onChange={(event) => setFilterValue(event.target.value)} className="w-full rounded-xl border border-secondary/50 bg-white px-4 py-3 text-sm" /></>}
+                  {filter === 'date' && <><label htmlFor="filter-date" className="mb-2 block text-sm font-medium">Choose a date</label><input id="filter-date" type="date" value={filterValue} onChange={(event) => setFilterValue(event.target.value)} className="min-h-12 w-full min-w-0 rounded-xl border border-secondary/60 bg-white px-4 py-3 text-base transition-colors duration-200 hover:border-secondary focus:border-sage" /></>}
                   {filter === 'situation' && <><p className="mb-2 text-sm font-medium">Choose a situation</p><JournalSelect label="Choose a situation" value={filterValue} onChange={setFilterValue}><option value="">All situations</option>{situations.map((situation) => <option key={situation} value={situation}>{situation}</option>)}</JournalSelect></>}
                   {filter === 'intensity' && <><p className="mb-2 text-sm font-medium">Choose an intensity</p><JournalSelect label="Choose an intensity" value={filterValue} onChange={setFilterValue}><option value="">All intensities</option>{[1, 2, 3, 4, 5].map((number) => <option key={number} value={number}>{number} out of 5</option>)}<option value="unrated">Not rated</option></JournalSelect></>}
                 </div>
-                <button type="button" onClick={() => changeFilter('all')} className="rounded-lg px-3 py-3 text-sm font-semibold text-sage hover:underline">Clear filter</button>
+                <button type="button" onClick={() => changeFilter('all')} className="min-h-11 rounded-lg px-3 py-2 text-sm font-semibold text-sage underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline">Clear filter</button>
                 <p role="status" className="w-full text-sm text-secondary">Showing {visibleEntries.length} of {entries.length} entries</p>
               </div>
             )}
@@ -92,14 +92,14 @@ function JournalList({ entries, storageError }) {
               <div className="rounded-2xl border border-secondary/40 bg-white p-8 text-center">
                 <h3 className="text-lg font-bold">No matching entries</h3>
                 <p className="mt-2 text-sm">Try changing or clearing your filter to see other entries.</p>
-                <button type="button" onClick={() => changeFilter('all')} className="mt-4 font-semibold text-sage hover:underline">Show all entries</button>
+                <button type="button" onClick={() => changeFilter('all')} className="mt-3 min-h-11 rounded-sm py-2 font-semibold text-sage underline-offset-4 transition-colors duration-200 hover:text-sage-dark hover:underline">Show all entries</button>
               </div>
             )}
           </>
         )}
-        <div className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-secondary">
+        <div className="mt-4 flex items-start gap-2 text-sm leading-relaxed text-secondary">
           <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-          <p>Your entries are stored in this browser. <Link to="/privacy" className="font-medium text-sage underline underline-offset-2">Learn more about privacy.</Link></p>
+          <p>Your entries are stored in this browser. <Link to="/privacy" className="rounded-sm font-medium text-sage underline underline-offset-2 transition-colors duration-200 hover:text-sage-dark">Learn more about privacy.</Link></p>
         </div>
       </section>
     </div>
