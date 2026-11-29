@@ -1,4 +1,3 @@
-// Content transcribed from All Materials.pdf, pages 63–71.
 export const footerPages = {
   "about": {
     "title": "About Misophonia Companion",

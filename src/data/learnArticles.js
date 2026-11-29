@@ -1,5 +1,3 @@
-// Article copy and references from All Materials.pdf, pages 41–59.
-// Edit content here without changing the layout.
 export const learnArticles = [
   {
     "id": "understanding-misophonia",

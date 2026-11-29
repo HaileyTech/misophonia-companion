@@ -1,6 +1,3 @@
-// Written content from All Materials.pdf, pages 31–40.
-// Image fields are optional: use { src: "/images/tools/name.webp", alt: "..." }.
-
 export const toolDetails = {
   "earplugs": {
     "intro": "Earplugs are one option people explore when they want to reduce the sounds they hear, whether they're in a busy public space, studying, or taking a quiet moment for themselves. There are several styles to choose from, and they don't all work the same way. Finding a comfortable style may take some experimenting, and earplugs aren't the right fit for every person or situation.",
@@ -18,7 +15,7 @@ export const toolDetails = {
           "They may be worth exploring when you want to lower the overall volume around you."
         ],
         image: {
-          src: "/images/tools/foam-earplugs.jpg",
+          src: "/images/tools/foam-earplugs.webp",
           alt: "Two bright green foam earplugs, one upright and one lying on its side."
         }
       },
@@ -30,7 +27,7 @@ export const toolDetails = {
           "They can be convenient if you want an option you can use more than once."
         ],
         image: {
-          src: "/images/tools/silicone-earplugs.png",
+          src: "/images/tools/silicone-earplugs.webp",
           alt: "Two aqua-colored, triple-flanged silicone earplugs, one upright and one resting on its side."
         }
       },
@@ -42,7 +39,7 @@ export const toolDetails = {
           "They may be worth considering in places where you still want to hear what's happening around you, such as a classroom, social gathering, or concert."
         ],
         image: {
-          src: "/images/tools/filtered-earplugs.png",
+          src: "/images/tools/filtered-earplugs.webp",
           alt: "Two filtered earplugs with translucent silicone tips and circular acoustic mesh filters."
         }
       }
@@ -103,7 +100,7 @@ export const toolDetails = {
           "They may be worth exploring if you spend time in places with steady background noise and want to make those sounds less noticeable."
         ],
         image: {
-          src: "/images/tools/noise-canceling-headphones.jpg",
+          src: "/images/tools/noise-canceling-headphones.webp",
           alt: "Black over-ear wireless headphones with padded ear cups resting on a light textured surface.",
           backgroundColor: "#EBE9F6"
         }
@@ -116,7 +113,7 @@ export const toolDetails = {
           "These can be a good option to consider if you want some physical separation from surrounding sounds without relying on electronic noise cancellation."
         ],
         image: {
-          src: "/images/tools/noise-isolating-headphones.png",
+          src: "/images/tools/noise-isolating-headphones.webp",
           alt: "Black wired, closed-back over-ear headphones with thick padded ear cushions and a visible audio cable."
         }
       },
@@ -128,7 +125,7 @@ export const toolDetails = {
           "They may be worth exploring if you prefer a smaller, portable option that you can easily carry and use in different settings."
         ],
         image: {
-          src: "/images/tools/earbuds.jpg",
+          src: "/images/tools/earbuds.webp",
           alt: "Black wireless earbuds with silicone ear tips, one inside an open charging case and the other beside it on a white background.",
           fit: "cover"
         }
@@ -185,7 +182,7 @@ export const toolDetails = {
           "They may be worth exploring if you prefer something discreet that you can use without needing to hold a separate object."
         ],
         image: {
-          src: "/images/tools/fidget-rings.png",
+          src: "/images/tools/fidget-rings.webp",
           alt: "A brushed silver fidget ring with a separate rotating outer band and polished inner edges."
         }
       },
@@ -197,7 +194,7 @@ export const toolDetails = {
           "They can be interesting to explore if you enjoy having several different tactile interactions in one object and like switching between them."
         ],
         image: {
-          src: "/images/tools/fidget-cubes.png",
+          src: "/images/tools/fidget-cubes.webp",
           alt: "A white fidget cube featuring dark push buttons, a joystick, a metal roller ball, and textured rotating wheels.",
           fit: "cover",
           zoom: 1.25
@@ -211,7 +208,7 @@ export const toolDetails = {
           "They can be a good option to explore if you enjoy repetitive hand movements or prefer something soft that you can squeeze and reshape."
         ],
         image: {
-          src: "/images/tools/stress-and-sensory-objects.png",
+          src: "/images/tools/stress-and-sensory-objects.webp",
           alt: "A collection of sensory objects on a white background, including a smooth green stress ball, a lavender textured sensory ball, and blue sensory putty in and beside a clear container."
         }
       },
@@ -223,7 +220,7 @@ export const toolDetails = {
           "They may be worth considering if you enjoy exploring different textures or prefer something simple without moving parts."
         ],
         image: {
-          src: "/images/tools/textured-objects.png",
+          src: "/images/tools/textured-objects.webp",
           alt: "Three pastel-colored silicone sensory stones with different raised surface patterns, including dots, ridges, and waves."
         }
       }
@@ -269,7 +266,7 @@ export const toolDetails = {
           "They may be worth exploring if you want a device specifically for background sound that doesn't require opening an app or using your phone."
         ],
         image: {
-          src: "/images/tools/dedicated-sound-machines.png",
+          src: "/images/tools/dedicated-sound-machines.webp",
           alt: "A cream-white tabletop sound machine with a gray fabric speaker grille and buttons for sound selection, volume, timer, and power."
         }
       },
@@ -281,7 +278,7 @@ export const toolDetails = {
           "They can be a convenient option if you enjoy having familiar background sounds available in more than one place."
         ],
         image: {
-          src: "/images/tools/portable-sound-machines.png",
+          src: "/images/tools/portable-sound-machines.webp",
           alt: "A compact sage-green portable sound machine with a perforated speaker grille, sound and volume controls, a charging port, and a carrying loop."
         }
       },
@@ -293,7 +290,7 @@ export const toolDetails = {
           "They may be worth considering if you want to explore different sounds without purchasing a separate device. Just keep in mind that you'll need a device to play them, and some apps may include advertisements or paid features."
         ],
         image: {
-          src: "/images/tools/sound-machine-apps.png",
+          src: "/images/tools/sound-machine-apps.webp",
           alt: "A smartphone displaying a background sound app with rain, ocean, white noise, and forest sound options, along with playback, volume, and timer controls."
         }
       }

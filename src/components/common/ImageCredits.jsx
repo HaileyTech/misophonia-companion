@@ -95,7 +95,9 @@ function ImageCredits() {
           The following photographs are used under their
           respective licenses. Credit is provided to the
           original photographers, including where attribution
-          is not required.
+          is not required. Photographs have been optimized
+          for web display, with additional modifications
+          noted below where applicable.
         </p>
 
         <ul className="mt-5 space-y-5">

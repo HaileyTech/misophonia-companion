@@ -62,7 +62,7 @@ function ToolDetails() {
         <div
           className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${
             details.types.length === 4
-              ? 'lg:grid-cols-2'
+              ? 'mx-auto max-w-[50rem] lg:grid-cols-2'
               : 'lg:grid-cols-3'
           }`}
         >
