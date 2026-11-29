@@ -20,13 +20,13 @@ const sounds = [
     id: 'brown',
     title: 'Brown',
     description: 'Deep sound',
-    icon: AudioLines,
+    icon: Waves,
   },
   {
     id: 'white',
     title: 'White',
-    description: 'Even sound',
-    icon: Waves,
+    description: 'Bright sound',
+    icon: AudioLines,
   },
   {
     id: 'pink',
