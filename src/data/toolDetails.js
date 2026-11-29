@@ -21,10 +21,10 @@ export const toolDetails = {
       },
       {
         "title": "Silicone earplugs",
-        "subtitle": "Reusable · Pre-shaped or moldable",
+        "subtitle": "Pre-shaped or moldable · Check reuse instructions",
         "description": [
           "Silicone earplugs come in different shapes and sizes. Some have a pre-shaped design with small sections that fit into the ear, while others use moldable silicone that sits over the opening of the ear canal.",
-          "They can be convenient if you want an option you can use more than once."
+          "Reusable silicone earplugs can be convenient if you want an option you can use more than once. Check the manufacturer's instructions, since not every moldable product is reusable."
         ],
         image: {
           src: "/images/tools/silicone-earplugs.webp",
@@ -70,7 +70,7 @@ export const toolDetails = {
     "additionalSection": {
       "title": "Using earplugs thoughtfully",
       "paragraphs": [
-        "Earplugs can be one tool for managing your surroundings, but you don't have to wear them all the time for them to be useful. You might choose to use them in a particularly noisy environment, keep a pair nearby for certain situations, or decide that another approach feels more comfortable.",
+        "Earplugs can be one tool for managing your surroundings, but wearing them continuously in everyday settings may not be appropriate for everyone. This is different from using appropriate hearing protection whenever you are exposed to hazardous noise. You might choose to use them in a particularly noisy environment, keep a pair nearby for certain situations, or decide that another approach feels more comfortable.",
         "Pay attention to how you feel while using them. If they cause discomfort or make it difficult to stay aware of your surroundings, take them out when it is safe to do so and consider another option.",
         "If you need earplugs for protection from potentially harmful noise, choose hearing protection appropriate for that environment. For help selecting hearing protection or finding a comfortable fit, a hearing health professional can offer guidance."
       ]
@@ -143,7 +143,7 @@ export const toolDetails = {
       },
       {
         "label": "Battery life and portability",
-        "text": "Wireless headphones may need regular charging, while wired options don't rely on a battery. Consider how often you'll use them and whether you want something easy to carry."
+        "text": "Wireless headphones need regular charging. Many wired headphones don't need a battery, although models with active features may still require power. Consider how often you'll use them and whether you want something easy to carry."
       },
       {
         "label": "Awareness of your surroundings",
@@ -155,7 +155,11 @@ export const toolDetails = {
       },
       {
         "label": "Listening volume",
-        "text": "If you choose to play audio, keep the volume at a comfortable level and take breaks. Louder audio and longer listening sessions can increase the risk of hearing damage."
+        "text": "If you choose to play audio, start at a low volume and take breaks. Louder audio and longer listening sessions can increase the risk of hearing damage."
+      },
+      {
+        "label": "Hearing protection",
+        "text": "Ordinary noise-canceling or noise-isolating headphones are not a substitute for hearing protection rated and suited to hazardous noise. In the United States, look for a Noise Reduction Rating (NRR) and seek guidance if you are unsure what protection is appropriate."
       }
     ],
     "hearingResource": {
@@ -202,7 +206,7 @@ export const toolDetails = {
       },
       {
         "title": "Stress and sensory objects",
-        "subtitle": "Squeezeable · Soft or moldable",
+        "subtitle": "Squeezable · Soft or moldable",
         "description": [
           "These objects are designed to be squeezed, stretched, or molded by hand. Examples include stress balls, soft putty, and other flexible sensory items.",
           "They can be a good option to explore if you enjoy repetitive hand movements or prefer something soft that you can squeeze and reshape."
@@ -248,7 +252,7 @@ export const toolDetails = {
         "text": "A tool that works well at home may not be appropriate in a quiet classroom, meeting, or shared space. Consider the people and activities around you."
       }
     ],
-    "takeaway": "Some people enjoy having something in their hands, while others don't find fidget tools useful. These objects aren't guaranteed solutions for misophonia, and there's no right or wrong way to use them."
+    "takeaway": "Some people enjoy having something in their hands, while others don't find fidget tools useful. These objects aren't guaranteed solutions for misophonia. Choose options that feel comfortable and use them as directed."
   },
   "sound-machines": {
     "intro": "Sound machines offer a way to introduce consistent background sounds into your environment. Some people use them to create a more comfortable sound setting, add gentle background noise, or make sudden changes in surrounding sounds feel less noticeable. They come in different forms, from dedicated devices to portable options and phone apps. The sounds and features available can vary, so it may take some experimenting to find an option you enjoy.",
@@ -303,7 +307,7 @@ export const toolDetails = {
       },
       {
         "label": "Volume and timer settings",
-        "text": "Look for controls that let you adjust the volume easily. A timer can also be useful if you only want background sound for a certain period."
+        "text": "Look for controls that let you adjust the volume easily. Start at a low volume and take breaks. A timer can be useful if you only want background sound for a certain period, but it does not guarantee safe listening."
       },
       {
         "label": "Portability and power",

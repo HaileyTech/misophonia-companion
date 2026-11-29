@@ -49,7 +49,23 @@ export const footerPages = {
       },
       {
         "type": "paragraph",
-        "text": "The project draws on published research and established educational resources about misophonia. Its goal is not to replace the work of researchers or healthcare professionals, but to translate information into a format that people can explore and use in everyday life."
+        "text": "Rather than focusing on information alone, the toolkit brings educational articles, a customizable background sound player, a browser-based reflection journal, and categorized external resources together in one place. The project draws on published research and established educational resources about misophonia. Its goal is not to replace the work of researchers or healthcare professionals, but to translate information into a format that people can explore and use in everyday life."
+      },
+      {
+        "type": "heading",
+        "text": "Use of AI assistance"
+      },
+      {
+        "type": "paragraph",
+        "text": "Misophonia Companion was conceived, designed, and developed by the student as an original Honors capstone project. AI tools, including OpenAI ChatGPT, were used as supporting resources throughout the development process to assist with content drafting and refinement, software implementation, troubleshooting, and the creation of illustrative images."
+      },
+      {
+        "type": "paragraph",
+        "text": "The student remained responsible for the project's direction, research, design decisions, implementation, and evaluation. AI-assisted materials were reviewed, revised as needed, and approved by the student, and the website's functionality was tested throughout development."
+      },
+      {
+        "type": "paragraph",
+        "text": "The toolkit draws on published research and established educational resources but has not been clinically validated. Attribution for AI-generated illustrations is provided on the Sources page."
       },
       {
         "type": "heading",
@@ -82,7 +98,7 @@ export const footerPages = {
       },
       {
         "type": "paragraph",
-        "text": "The My Journal feature is designed to save entries directly in your browser using local storage. This means:"
+        "text": "The My Journal feature saves entries directly in your browser using local storage. This means:"
       },
       {
         "type": "list",
@@ -94,10 +110,10 @@ export const footerPages = {
             "text": "The journal does not require you to create an account or provide a name or email address."
           },
           {
-            "text": "Journal entries are not designed to be uploaded to a Misophonia Companion account or stored in a remote journal database."
+            "text": "This version does not send journal entries to a server or remote journal database."
           },
           {
-            "text": "Entries may remain available when you return to the website using the same browser and device, as long as the browser's stored data has not been cleared."
+            "text": "Entries may remain available when you return using the same website address and browser profile on the same device, as long as the browser's stored data has not been cleared."
           }
         ]
       },
@@ -139,7 +155,7 @@ export const footerPages = {
       },
       {
         "type": "paragraph",
-        "text": "Misophonia Companion may rely on website hosting, fonts, or other technical services to display and operate the site. Those services may process technical information as described in their own privacy policies."
+        "text": "Misophonia Companion does not include its own analytics or advertising trackers in this version. The site loads fonts from Google Fonts, so your browser may send technical information, including your IP address, to Google when requesting those fonts. The hosting provider may also process technical information needed to deliver the website. These services have their own privacy practices."
       },
       {
         "type": "paragraph",
@@ -200,7 +216,7 @@ export const footerPages = {
       },
       {
         "type": "paragraph",
-        "text": "Always use sound-related tools thoughtfully. Keep listening volumes comfortable, remain aware of important sounds in your surroundings, and use appropriate hearing protection when exposed to hazardous noise."
+        "text": "Always use sound-related tools thoughtfully. Start at a low listening volume, take breaks, remain aware of important sounds in your surroundings, and use appropriate hearing protection when exposed to hazardous noise. The sound player’s volume percentage is not a measurement of sound exposure or a guarantee of safe listening."
       },
       {
         "type": "heading",
@@ -273,6 +289,10 @@ export const footerPages = {
           {
             "text": "Kumar, S., Dheerendra, P., Erfanian, M., Benzaquén, E., Sedley, W., Gander, P. E., Lad, M., Bamiou, D. E., & Griffiths, T. D. (2021). The motor basis for misophonia. Journal of Neuroscience, 41(26), 5762–5770.",
             "url": "https://doi.org/10.1523/JNEUROSCI.0261-21.2021"
+          },
+          {
+            "text": "Patro, C., Wasko, E., Prabhu, P., & Srinivasan, N. K. (2025). Investigating neurophysiological, perceptual, and cognitive mechanisms in misophonia. Biology, 14(3), 238.",
+            "url": "https://doi.org/10.3390/biology14030238"
           }
         ]
       },
@@ -296,7 +316,7 @@ export const footerPages = {
             "url": "https://doi.org/10.1177/13591053261464343"
           },
           {
-            "text": "Rosenthal, M. Z., Shan, Y., & Hanna, M. (2026). Misophonia is a newly defined disorder, but is it an anxiety disorder?. Annual Review of Clinical Psychology, 22, 243–262.",
+            "text": "Rosenthal, M. Z., Shan, Y., & Hanna, M. (2026). Misophonia is a newly defined disorder, but is it an anxiety disorder? Annual Review of Clinical Psychology, 22, 243–262.",
             "url": "https://doi.org/10.1146/annurev-clinpsy-061324-071140"
           }
         ]
@@ -317,8 +337,16 @@ export const footerPages = {
             "url": "https://doi.org/10.1016/j.ypsc.2023.03.009"
           },
           {
-            "text": "Twohig, M. P., Muñoz, K., Petersen, J. M., Woolley, M. G., Bowers, E. M., Donahue, M. L., Velasquez, D., Ortiz, D., Capel, L. K., & San Miguel, G. (2026). Acceptance and commitment therapy versus progressive relaxation training for misophonia: A randomized controlled trial. Journal of Affective Disorders, 393(Pt. B), 120366.",
+            "text": "Twohig, M. P., Muñoz, K., Petersen, J. M., Woolley, M. G., Bowers, E. M., Donahue, M. L., Velasquez, D., Ortiz, D., Capel, L. K., & San Miguel, G. G. (2026). Acceptance and commitment therapy versus progressive relaxation training for misophonia: A randomized controlled trial. Journal of Affective Disorders, 393(Pt. B), 120366.",
             "url": "https://doi.org/10.1016/j.jad.2025.120366"
+          },
+          {
+            "text": "Jager, I. J., Vulink, N. C. C., Bergfeld, I. O., van Loon, A. J. J. M., & Denys, D. A. J. P. (2021). Cognitive behavioral therapy for misophonia: A randomized clinical trial. Depression and Anxiety, 38(7), 708–718.",
+            "url": "https://doi.org/10.1002/da.23127"
+          },
+          {
+            "text": "Mattson, S. A., D'Souza, J., Wojcik, K. D., Guzick, A. G., Goodman, W. K., & Storch, E. A. (2023). A systematic review of treatments for misophonia. Personalized Medicine in Psychiatry, 39–40, 100104.",
+            "url": "https://doi.org/10.1016/j.pmip.2023.100104"
           }
         ]
       },
@@ -355,8 +383,12 @@ export const footerPages = {
         "type": "list",
         "items": [
           {
-            "text": "World Health Organization. (n.d.). Deafness and hearing loss: Safe listening.",
+            "text": "World Health Organization. (2026, March 6). Deafness and hearing loss: Safe listening.",
             "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+          },
+          {
+            "text": "National Institute for Occupational Safety and Health. (2026, October 28). Provide hearing protection. Centers for Disease Control and Prevention.",
+            "url": "https://www.cdc.gov/niosh/noise/prevent/ppe.html"
           }
         ]
       },
@@ -374,6 +406,10 @@ export const footerPages = {
           {
             "text": "Duke Center for Misophonia and Emotion Regulation — Research, educational materials, and resources for clinicians and researchers.",
             "url": "https://psychiatry.duke.edu/duke-center-misophonia-and-emotion-regulation"
+          },
+          {
+            "text": "Duke Center for Misophonia and Emotion Regulation. (n.d.). Frequently asked questions. Duke University.",
+            "url": "https://psychiatry.duke.edu/duke-center-misophonia-and-emotion-regulation/what-misophonia/frequently-asked-questions"
           },
           {
             "text": "SoQuiet — Educational information, practical resources, and peer support opportunities.",

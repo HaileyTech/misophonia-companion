@@ -60,7 +60,9 @@ function FindSupport() {
           <p>
             Questionnaires and online communities are not substitutes for
             professional evaluation or individualized care. This toolkit does
-            not diagnose or treat misophonia.
+            not diagnose or treat misophonia. Provider listings are not
+            endorsements. Check a provider’s qualifications, experience, and
+            suitability for your needs.
           </p>
         </div>
       </section>

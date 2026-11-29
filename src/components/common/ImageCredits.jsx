@@ -3,13 +3,13 @@ const photographCredits = [
     category: "Foam earplugs",
     title: "Pair of Moldex Mellow 6800 Ear Plugs",
     creator: "sleepsugar.com",
-    source: "Flickr, via Openverse",
+    source: "Flickr (accessed through Openverse)",
     sourceUrl:
       "https://openverse.org/image/9c754d1d-34e4-4699-be34-ddb8a9e58757",
     license: "CC BY 2.0",
     licenseUrl:
       "https://creativecommons.org/licenses/by/2.0/",
-    modifications: null,
+    modifications: "Converted to WebP for web display.",
   },
   {
     category: "Noise-canceling headphones",

@@ -41,6 +41,13 @@ function JournalEntryForm({ entry = null, onSave, storageError }) {
     <div className="page-container py-8 sm:py-10">
       <h1 className="mb-2 text-3xl font-bold sm:text-4xl">{entry ? 'Edit Journal Entry' : 'New Journal Entry'}</h1>
       <p className="leading-relaxed">You don't need to fill out every field. Write as much or as little as feels useful.</p>
+      <p className="mt-2 text-sm leading-relaxed text-secondary">
+        Entries are stored in this browser and are not encrypted by the journal.
+        Avoid including sensitive personal information.{' '}
+        <Link to="/privacy" className="rounded-sm font-medium text-sage underline underline-offset-2 hover:text-sage-dark">
+          Learn more about privacy.
+        </Link>
+      </p>
       <form onSubmit={submit} className="mt-8 space-y-6">
         <div>
           <label htmlFor="entry-title" className="mb-2 block font-semibold">Entry title</label>

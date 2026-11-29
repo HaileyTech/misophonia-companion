@@ -13,19 +13,19 @@ export const supportResources = [
     "id": "duke-questionnaire",
     "title": "Duke Misophonia Questionnaire",
     "category": "Questionnaires",
-    "description": "A questionnaire developed to assess different dimensions of misophonia experiences. It is a research and self-reflection resource, not a standalone diagnosis.",
+    "description": "A self-report questionnaire developed to assess different aspects of misophonia experiences. The linked Duke page provides materials for clinicians and researchers. It is not a standalone diagnosis.",
     "url": "https://psychiatry.duke.edu/duke-center-misophonia-and-emotion-regulation/resources/resources-clinicians-researchers"
   },
   {
     "id": "soquiet-misoquest",
-    "title": "SoQuiet MisoQuest",
+    "title": "soQuiet MisoQuest",
     "category": "Questionnaires",
-    "description": "An online self-assessment for personal reflection. It is not a diagnostic tool.",
+    "description": "An online version of MisoQuest, a self-report questionnaire developed by researchers. It is offered by soQuiet for educational purposes and is not a diagnostic tool.",
     "url": "https://www.soquiet.org/misophonia-survey"
   },
   {
     "id": "soquiet-peer-support",
-    "title": "SoQuiet peer support groups",
+    "title": "soQuiet peer support groups",
     "category": "Peer support",
     "description": "Free virtual peer-led meetings for people with misophonia and their families.",
     "url": "https://www.soquiet.org/groups"
@@ -39,35 +39,35 @@ export const supportResources = [
   },
   {
     "id": "soquiet-clinicians",
-    "title": "SoQuiet clinician directory",
+    "title": "soQuiet clinician directory",
     "category": "Professional support",
     "description": "A directory of providers listed as having experience working with people with misophonia.",
     "url": "https://www.misophoniaproviders.com/"
   },
   {
     "id": "imf-clinicians",
-    "title": "IMF clinician directory",
+    "title": "International Misophonia Foundation clinician directory",
     "category": "Professional support",
     "description": "Explore clinicians who list misophonia-related experience.",
     "url": "https://misophoniafoundation.com/clinician-directory/"
   },
   {
     "id": "soquiet-tools",
-    "title": "SoQuiet free tools and resources",
+    "title": "soQuiet free tools and resources",
     "category": "Practical tools",
     "description": "School and workplace letters, classroom suggestions, printable trigger journals, and other downloads.",
     "url": "https://www.soquiet.org/misophoniatools"
   },
   {
     "id": "imf-resources",
-    "title": "IMF free resources",
+    "title": "International Misophonia Foundation free resources",
     "category": "Practical tools",
     "description": "Free educational guides, worksheets, classes, and other resources for individuals, families, and professionals.",
     "url": "https://misophoniafoundation.com/free-resources/"
   },
   {
     "id": "soquiet-research-pool",
-    "title": "SoQuiet research participant pool",
+    "title": "soQuiet research participant pool",
     "category": "Research",
     "description": "A way to register interest in being contacted about future studies.",
     "url": "https://www.soquiet.org/pool"

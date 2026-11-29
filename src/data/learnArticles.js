@@ -119,7 +119,7 @@ export const learnArticles = [
         "url": "https://doi.org/10.3390/ijerph19116790"
       },
       {
-        "text": "Rosenthal, M. Z., Shan, Y., & Hanna, M. (2026). Misophonia Is a Newly Defined Disorder, but Is It an Anxiety Disorder?. Annual Review of Clinical Psychology, 22, 243–262.",
+        "text": "Rosenthal, M. Z., Shan, Y., & Hanna, M. (2026). Misophonia Is a Newly Defined Disorder, but Is It an Anxiety Disorder? Annual Review of Clinical Psychology, 22, 243–262.",
         "url": "https://doi.org/10.1146/annurev-clinpsy-061324-071140"
       }
     ]
@@ -254,11 +254,11 @@ export const learnArticles = [
     "sourceIntro": "The following research informed this article:",
     "sources": [
       {
-        "text": "Rosenthal, M. Z., Shan, Y., & Hanna, M. (2026). Misophonia Is a Newly Defined Disorder, but Is It an Anxiety Disorder?. Annual Review of Clinical Psychology, 22, 243–262.",
+        "text": "Rosenthal, M. Z., Shan, Y., & Hanna, M. (2026). Misophonia Is a Newly Defined Disorder, but Is It an Anxiety Disorder? Annual Review of Clinical Psychology, 22, 243–262.",
         "url": "https://doi.org/10.1146/annurev-clinpsy-061324-071140"
       },
       {
-        "text": "Guzick, A. G., Rast, C. E., Maddox, B. B., Barajas, S. R., Clinger, J., McGuire, J., & Storch, E. A. (2025). “How Can I Get Out of This?”: A Qualitative Study of the Phenomenology and Functional Impact of Misophonia in Youth and Families. Psychopathology, 58(1), 33–43.",
+        "text": "Guzick, A. G., Rast, C. E., Maddox, B. B., Rodriguez Barajas, S., Clinger, J., McGuire, J., & Storch, E. A. (2025). “How Can I Get Out of This?”: A Qualitative Study of the Phenomenology and Functional Impact of Misophonia in Youth and Families. Psychopathology, 58(1), 33–43.",
         "url": "https://doi.org/10.1159/000535044"
       },
       {
@@ -368,11 +368,15 @@ export const learnArticles = [
           },
           {
             "type": "paragraph",
-            "text": "A 2026 randomized controlled trial compared two approaches for adults with misophonia: acceptance and commitment therapy (ACT) and progressive relaxation training. Both approaches were considered acceptable by participants, and researchers observed improvements on some measures. However, the study did not find clear differences between the two approaches on several important outcomes."
+            "text": "A 2021 randomized controlled trial found that adults receiving group cognitive behavioral therapy (CBT) experienced greater reductions in misophonia symptoms than adults waiting to receive treatment. These findings are promising, although more research is needed to understand how well the approach works across different groups of people."
           },
           {
             "type": "paragraph",
-            "text": "This is an encouraging area of investigation, but one study isn't enough to establish a treatment as effective for everyone. More research is needed to understand which approaches may be helpful, for whom, and under what circumstances."
+            "text": "A 2026 randomized controlled trial compared acceptance and commitment therapy (ACT) with additional audiologically informed strategies against education and progressive relaxation training. Participants found both approaches acceptable, and some measures improved within each group. The study did not find clear differences between the groups on several important outcomes."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is an encouraging area of investigation, but these studies don't establish a treatment that works for everyone. More research is needed to understand which approaches may be helpful, for whom, and under what circumstances."
           }
         ]
       },
@@ -451,6 +455,10 @@ export const learnArticles = [
       {
         "text": "Twohig, M. P., et al. (2026). Acceptance and Commitment Therapy Versus Progressive Relaxation Training for Misophonia: A Randomized Controlled Trial. Journal of Affective Disorders, 393(Pt. B), 120366.",
         "url": "https://doi.org/10.1016/j.jad.2025.120366"
+      },
+      {
+        "text": "Jager, I. J., Vulink, N. C. C., Bergfeld, I. O., van Loon, A. J. J. M., & Denys, D. A. J. P. (2021). Cognitive behavioral therapy for misophonia: A randomized clinical trial. Depression and Anxiety, 38(7), 708–718.",
+        "url": "https://doi.org/10.1002/da.23127"
       }
     ]
   },
@@ -531,7 +539,7 @@ export const learnArticles = [
           },
           {
             "type": "paragraph",
-            "text": "These options aren't guaranteed to help with misophonia, and more sound reduction isn't always better. Some people may find background audio distracting, while others may prefer a quieter environment. It's also important to remain aware of conversations, alarms, traffic, and other sounds that may be important in your surroundings. If you'd like to learn more about these options, visit Sound Relief to explore earplugs, headphones, fidget tools, and sound machines."
+            "text": "These options aren't guaranteed to help with misophonia, and more sound reduction isn't always better. Some people may find background audio distracting, while others may prefer a quieter environment. It's also important to keep audio at a low volume and remain aware of conversations, alarms, traffic, and other important sounds. Ordinary noise-canceling headphones are not a substitute for appropriate hearing protection in hazardous noise. If you'd like to learn more about these options, visit Sound Relief to explore earplugs, headphones, fidget tools, and sound machines."
           }
         ]
       },
@@ -577,7 +585,7 @@ export const learnArticles = [
           },
           {
             "type": "paragraph",
-            "text": "Some psychological approaches, including cognitive behavioral strategies, acceptance and commitment therapy (ACT), and relaxation-based approaches, are being explored in misophonia research. A 2026 randomized controlled trial found encouraging preliminary results for ACT and progressive relaxation training in adults, but more research is needed to understand how effective these approaches are and who may benefit from them."
+            "text": "Some psychological approaches, including cognitive behavioral strategies, acceptance and commitment therapy (ACT), and relaxation-based approaches, are being explored in misophonia research. A 2021 trial found promising results for group cognitive behavioral therapy (CBT), and a 2026 trial found some improvements among adults receiving ACT with additional audiologically informed strategies or education with progressive relaxation training. More research is needed to understand who may benefit from these approaches."
           },
           {
             "type": "paragraph",
@@ -602,12 +610,24 @@ export const learnArticles = [
         "url": "https://doi.org/10.1016/j.pmip.2023.100104"
       },
       {
+        "text": "World Health Organization. (2026, March 6). Deafness and hearing loss: Safe listening.",
+        "url": "https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening"
+      },
+      {
+        "text": "National Institute for Occupational Safety and Health. (2026, October 28). Provide hearing protection. Centers for Disease Control and Prevention.",
+        "url": "https://www.cdc.gov/niosh/noise/prevent/ppe.html"
+      },
+      {
         "text": "Rosenthal, M. Z., Shan, Y., & Trumbull, J. (2023). Treatment of misophonia. Advances in Psychiatry and Behavioral Health, 3(1), 33–41.",
         "url": "https://doi.org/10.1016/j.ypsc.2023.03.009"
       },
       {
         "text": "Twohig, M. P., Muñoz, K., Petersen, J. M., Woolley, M. G., Bowers, E. M., Donahue, M. L., Velasquez, D., Ortiz, D., Capel, L. K., & San Miguel, G. G. (2026). Acceptance and Commitment Therapy Versus Progressive Relaxation Training for Misophonia: A Randomized Controlled Trial. Journal of Affective Disorders, 393(Pt. B), 120366.",
         "url": "https://doi.org/10.1016/j.jad.2025.120366"
+      },
+      {
+        "text": "Jager, I. J., Vulink, N. C. C., Bergfeld, I. O., van Loon, A. J. J. M., & Denys, D. A. J. P. (2021). Cognitive behavioral therapy for misophonia: A randomized clinical trial. Depression and Anxiety, 38(7), 708–718.",
+        "url": "https://doi.org/10.1002/da.23127"
       }
     ]
   }

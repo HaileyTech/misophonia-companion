@@ -32,10 +32,12 @@ function SoundRelief() {
         />
 
         <p>
-          Background sounds are optional tools. Different sounds
-          work differently for different people. Start at a
-          comfortable volume and stop if a sound makes you
-          uncomfortable.
+          Background sounds are optional tools, and different sounds
+          may work differently for different people. Start with your
+          device and player volume low, take listening breaks, and
+          stop if a sound makes you uncomfortable. The player’s volume
+          percentage is not a measurement of actual sound exposure or
+          a guarantee of safe listening.
         </p>
       </div>
 
