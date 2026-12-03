@@ -45,11 +45,11 @@ export const footerPages = {
       },
       {
         "type": "paragraph",
-        "text": "Misophonia Companion was developed as an Iowa State University College of Liberal Arts and Sciences Honors creative capstone project. It brings together ideas from computer science, technical communication, and user-centered design to explore how a digital resource can make existing information and support tools more accessible."
+        "text": "Misophonia Companion was created by Hailey Akinsola as an individual Honors creative capstone project in the College of Liberal Arts and Sciences at Iowa State University. As a student majoring in Computer Science and Technical Communication, she combined her academic interests with user-centered design to explore how a digital resource could make existing information and support tools more accessible."
       },
       {
         "type": "paragraph",
-        "text": "Rather than focusing on information alone, the toolkit brings educational articles, a customizable background sound player, a browser-based reflection journal, and categorized external resources together in one place. The project draws on published research and established educational resources about misophonia. Its goal is not to replace the work of researchers or healthcare professionals, but to translate information into a format that people can explore and use in everyday life."
+        "text": "The toolkit brings educational articles, a customizable background sound player, a browser-based reflection journal, and categorized external resources together in one place. The project draws on published research and established educational resources about misophonia. Its goal is to translate information into a format that people can explore and use in everyday life."
       },
       {
         "type": "heading",
@@ -57,11 +57,11 @@ export const footerPages = {
       },
       {
         "type": "paragraph",
-        "text": "Misophonia Companion was conceived, designed, and developed by the student as an original Honors capstone project. AI tools, including OpenAI ChatGPT, were used as supporting resources throughout the development process to assist with content drafting and refinement, software implementation, troubleshooting, and the creation of illustrative images."
+        "text": "Misophonia Companion was conceived, designed, and developed by Hailey Akinsola. AI tools, including OpenAI ChatGPT, were used as supporting resources throughout the development process to assist with content drafting and refinement, software implementation, troubleshooting, and the creation of illustrative images."
       },
       {
         "type": "paragraph",
-        "text": "The student remained responsible for the project's direction, research, design decisions, implementation, and evaluation. AI-assisted materials were reviewed, revised as needed, and approved by the student, and the website's functionality was tested throughout development."
+        "text": "Hailey remained responsible for the project's direction, research, design decisions, implementation, and evaluation. She reviewed, revised as needed, and approved AI-assisted materials and tested the website's functionality throughout development."
       },
       {
         "type": "paragraph",
@@ -78,6 +78,14 @@ export const footerPages = {
       {
         "type": "paragraph",
         "text": "The goal is for this space to help visitors feel a little more informed, supported, and understood as they find approaches that work for them."
+      },
+      {
+        "type": "heading",
+        "text": "Acknowledgments"
+      },
+      {
+        "type": "paragraph",
+        "text": "Special thanks to Eric J. York, the project's faculty advisor in the Department of English at Iowa State University, for his guidance, feedback, and encouragement throughout the development of Misophonia Companion."
       }
     ]
   },

@@ -15,7 +15,7 @@ function SiteLayout() {
       const heading = main?.querySelector('h1')
       // Keep private journal entry titles out of browser history/tab titles.
       const pageTitle = pathname === '/' ? 'Home'
-        : /^\/journal\/[^/]+\/?$/.test(pathname) && !/^\/journal\/new\/?$/.test(pathname)
+        : /^\/journal\/[^/]+\/?$/.test(pathname) && !/^\/journal\/(new|conversation)\/?$/.test(pathname)
           ? 'Journal entry'
           : heading?.textContent?.trim()
       document.title = pageTitle ? `${pageTitle} | Misophonia Companion` : 'Misophonia Companion'

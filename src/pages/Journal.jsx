@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import JournalList from './journal/JournalList'
 import JournalEntry from './journal/JournalEntry'
+import JournalConversation from './journal/JournalConversation'
 import JournalEntryForm from '../components/journal/JournalEntryForm'
 import { buildEntry, JOURNAL_STORAGE_KEY, readJournal, writeJournal } from '../utils/journalStorage'
 
@@ -61,6 +62,7 @@ function Journal() {
     <Routes>
       <Route index element={<JournalList entries={entries} storageError={storageError} />} />
       <Route path="new" element={<JournalEntryForm key="new" onSave={saveEntry} storageError={storageError} />} />
+      <Route path="conversation" element={<JournalConversation />} />
       <Route path=":entryId" element={<EntryRoute entries={entries} storageError={storageError} onDelete={deleteEntry} />} />
       <Route path=":entryId/edit" element={<EntryRoute entries={entries} storageError={storageError} editing onSave={saveEntry} />} />
       <Route path="*" element={<Navigate to="/journal" replace />} />

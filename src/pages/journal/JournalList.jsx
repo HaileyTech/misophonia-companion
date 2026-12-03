@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Info, NotebookPen, Plus } from 'lucide-react'
+import { ArrowRight, ChevronDown, Info, MessagesSquare, NotebookPen, Plus } from 'lucide-react'
 import JournalEntryCard from '../../components/journal/JournalEntryCard'
 import { filterAndSortEntries } from '../../utils/journalStorage'
 
@@ -49,9 +49,19 @@ function JournalList({ entries, storageError }) {
       <h1 className="mb-3 text-3xl font-bold sm:text-4xl">My Journal</h1>
       <p className="text-base leading-relaxed sm:text-lg">Record what you're experiencing, reflect on what helps, and look back on your entries whenever you need to.</p>
       <section className="mt-9" aria-labelledby="journal-entries-heading">
-        <div className="mb-4 flex flex-wrap items-center gap-3">
-          <h2 id="journal-entries-heading" className="text-2xl font-bold">Journal entries</h2>
-          {entries.length > 0 && <span className="rounded-full bg-pale-sage px-3 py-1 text-xs text-sage">{entries.length} {entries.length === 1 ? 'entry' : 'entries'}</span>}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 id="journal-entries-heading" className="text-2xl font-bold">Journal entries</h2>
+            {entries.length > 0 && <span className="rounded-full bg-pale-sage px-3 py-1 text-xs text-sage">{entries.length} {entries.length === 1 ? 'entry' : 'entries'}</span>}
+          </div>
+          <div className="flex max-w-full flex-col items-start gap-1 sm:items-end">
+            <Link to="/journal/conversation" aria-describedby="conversation-preview-note" className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full border border-sage bg-pale-sage px-4 py-3 text-center font-semibold text-sage transition-colors duration-200 hover:bg-soft-sage sm:px-6">
+              <MessagesSquare size={19} aria-hidden="true" className="shrink-0" />
+              AI-assisted journaling
+              <ArrowRight size={17} aria-hidden="true" className="shrink-0" />
+            </Link>
+            <p id="conversation-preview-note" className="text-xs text-secondary">Coming later · Preview the concept</p>
+          </div>
         </div>
         {storageError ? (
           <p role="alert" className="rounded-xl border border-secondary/40 bg-white p-5 text-sm leading-relaxed">{storageError}</p>
