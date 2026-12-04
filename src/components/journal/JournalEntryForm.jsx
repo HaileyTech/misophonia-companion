@@ -55,11 +55,17 @@ function JournalEntryForm({ entry = null, onSave, storageError }) {
         </div>
         <div>
           <label htmlFor="entry-date" className="mb-2 block font-semibold">Date</label>
-          <input id="entry-date" type="date" value={values.date} onChange={(event) => change('date', event.target.value)} className={inputClass} />
+          <input
+            id="entry-date"
+            type="date"
+            value={values.date}
+            onChange={(event) => change('date', event.target.value)}
+            className={`${inputClass} block max-w-full box-border appearance-none [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:min-h-[1.5em]`}
+          />
         </div>
         <div>
           <label htmlFor="entry-situation" className="mb-2 block font-semibold">What was the situation?</label>
-          <input id="entry-situation" type="text" value={values.situation} onChange={(event) => change('situation', event.target.value)} placeholder="e.g., studying, eating with others, commuting…" className={inputClass} />
+          <input id="entry-situation" type="text" value={values.situation} onChange={(event) => change('situation', event.target.value)} placeholder="e.g., studying, eating, traveling…" className={inputClass} />
         </div>
         <IntensitySelector value={values.intensity} onChange={(value) => change('intensity', value)} />
         <div>
