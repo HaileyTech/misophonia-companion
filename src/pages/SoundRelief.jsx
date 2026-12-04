@@ -41,6 +41,22 @@ function SoundRelief() {
         </p>
       </div>
 
+      {/* Sound player troubleshooting */}
+      <div className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-secondary">
+        <Info
+          size={16}
+          className="mt-0.5 shrink-0"
+          aria-hidden="true"
+        />
+
+        <p>
+          <strong>Not hearing any sound?</strong> Check your device’s
+          volume and audio output. On some Apple devices, Silent Mode
+          may prevent background sounds from playing through the
+          built-in speakers.
+        </p>
+      </div>
+
       {/* Tool exploration section */}
       <section className="mt-10">
         <h2 className="mb-2 text-2xl font-bold sm:text-3xl">

@@ -99,6 +99,14 @@ Development evaluation included:
 
 These results document developer-led prototype evaluation, not a formal usability study, WCAG conformance, clinical validation, or proof of therapeutic effectiveness. Automated audio checks do not establish listening safety.
 
+### Cross-browser and device testing
+
+Additional manual testing confirmed sound playback in Chrome, Safari, and Firefox on desktop computers, as well as Safari and Chrome on iPad and iPhone.
+
+Testing on iPhone identified a platform-specific limitation: Silent Mode can prevent Web Audio playback from being audible through the built-in speaker. Playback was successful with Silent Mode disabled and through Bluetooth headphones.
+
+Cross-device testing also identified a rendering inconsistency in the original SVG logo on Safari. The header was updated to use a high-resolution PNG to provide more consistent rendering across browsers.
+
 ## Privacy and limitations
 
 Journal entries are stored locally for the same website origin and browser profile. They are not sent to a journal server, encrypted by the journal, synchronized across devices, or automatically backed up. Clearing browser data may remove entries. Do not enter sensitive personal information or treat the journal as a secure health record.

@@ -55,7 +55,7 @@ function Header() {
         {/* Logo */}
         <Link to="/" onClick={closeMenu} className="w-fit min-w-0 rounded-md lg:shrink-0">
           <img
-            src="/images/misophonia-logo.svg"
+            src="/images/misophonia-logo.png"
             alt="Misophonia Companion"
             className="h-auto w-48 max-w-full sm:w-56"
           />

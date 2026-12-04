@@ -163,10 +163,7 @@ function ImageCredits() {
           These illustrations are intended to help visitors
           visualize different types of tools. They do not
           represent specific commercial products or guarantee
-          particular features or performance. The sound machine
-          app illustration depicts a hypothetical application,
-          not an actual commercial app or a mobile version of
-          Misophonia Companion.
+          particular features or performance.
         </p>
       </div>
     </section>

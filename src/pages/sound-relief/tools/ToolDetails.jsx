@@ -86,10 +86,6 @@ function ToolDetails() {
           />
 
           <p>
-            {tool.id === 'sound-machines'
-              ? 'Images in this section are AI-generated examples of general product types.'
-              : 'Images in this section include photographs and AI-generated illustrations for educational purposes.'}
-            {' '}
             <Link
               to="/sources#image-credits"
               className="font-medium text-sage underline underline-offset-2 hover:text-charcoal"
